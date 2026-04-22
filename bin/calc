@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# calc - Agent-friendly calculator using bc
+# Usage: calc "expression"
+
+set -euo pipefail
+
+if [[ $# -eq 0 ]]; then
+    # Read from stdin  
+    while IFS= read -r line; do
+        [[ -z "$line" ]] && continue
+        echo "$line" | bc -l 2>&1 || echo "Error"
+    done
+else
+    expr="$*"
+    echo "$expr" | bc -l 2>&1 || echo "Error"
+fi
